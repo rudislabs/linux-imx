@@ -1201,7 +1201,8 @@ fec_restart(struct net_device *ndev)
 		    fep->phy_interface == PHY_INTERFACE_MODE_RGMII_RXID ||
 		    fep->phy_interface == PHY_INTERFACE_MODE_RGMII_TXID)
 			rcntl |= (1 << 6);
-		else if (fep->phy_interface == PHY_INTERFACE_MODE_RMII)
+		else if (fep->phy_interface == PHY_INTERFACE_MODE_RMII ||
+			 fep->phy_interface == PHY_INTERFACE_MODE_REVRMII)
 			rcntl |= FEC_RCR_RMII;
 		else
 			rcntl &= ~FEC_RCR_RMII;
@@ -1229,7 +1230,8 @@ fec_restart(struct net_device *ndev)
 			 *   RMII, 50 MHz, no loopback, no echo
 			 *   MII, 25 MHz, no loopback, no echo
 			 */
-			cfgr = (fep->phy_interface == PHY_INTERFACE_MODE_RMII)
+			cfgr = (fep->phy_interface == PHY_INTERFACE_MODE_RMII ||
+				fep->phy_interface == PHY_INTERFACE_MODE_REVRMII)
 				? BM_MIIGSK_CFGR_RMII : BM_MIIGSK_CFGR_MII;
 			if (ndev->phydev && ndev->phydev->speed == SPEED_10)
 				cfgr |= BM_MIIGSK_CFGR_FRCONT_10M;
