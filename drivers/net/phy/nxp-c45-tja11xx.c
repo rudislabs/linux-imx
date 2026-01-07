@@ -104,6 +104,7 @@
 #define VEND1_ABILITIES			0xAFC4
 #define RGMII_ID_ABILITY		BIT(15)
 #define RGMII_ABILITY			BIT(14)
+#define REVRMII_ABILITY                 BIT(11)
 #define RMII_ABILITY			BIT(10)
 #define REVMII_ABILITY			BIT(9)
 #define MII_ABILITY			BIT(8)
@@ -1577,6 +1578,14 @@ static int nxp_c45_set_phy_mode(struct phy_device *phydev)
 		phy_write_mmd(phydev, MDIO_MMD_VEND1, VEND1_MII_BASIC_CONFIG,
 			      MII_BASIC_CONFIG_RMII);
 		break;
+	case PHY_INTERFACE_MODE_REVRMII:
+		if (!(ret & REVRMII_ABILITY)) {
+			phydev_err(phydev, "rev-rmii mode not supported\n");
+			return -EINVAL;
+		}
+		phy_write_mmd(phydev, MDIO_MMD_VEND1, VEND1_MII_BASIC_CONFIG,
+			      MII_BASIC_CONFIG_RMII | MII_BASIC_CONFIG_REV);
+		break;
 	case PHY_INTERFACE_MODE_SGMII:
 		if (!(ret & SGMII_ABILITY)) {
 			phydev_err(phydev, "sgmii mode not supported\n");
@@ -1588,6 +1597,7 @@ static int nxp_c45_set_phy_mode(struct phy_device *phydev)
 	case PHY_INTERFACE_MODE_INTERNAL:
 		break;
 	default:
+		phydev_err(phydev, "mode %d not supported\n", (int)phydev->interface);
 		return -EINVAL;
 	}
 
