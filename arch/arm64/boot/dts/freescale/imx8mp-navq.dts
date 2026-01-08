@@ -14,6 +14,12 @@
 	model = "NXP i.MX8MPlus NAVQ+ board";
 	compatible = "fsl,imx8mp-navq", "fsl,imx8mp";
 
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x0 0x40000000 0 0xc0000000>,
+		      <0x1 0x00000000 0x1 0x40000000>;
+	};
+
 	reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
